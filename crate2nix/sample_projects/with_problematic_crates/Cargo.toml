@@ -1,0 +1,47 @@
+[package]
+name = "with_problematic_crates"
+version = "0.1.0"
+authors = ["Peter Kolloch <info@eigenvalue.net>"]
+edition = "2018"
+
+[dependencies]
+# There was a bug in buildRustCrate for this one...
+tera = "*"
+
+# Introduced some escaping around the generated target.os expression for
+# dragonfly
+nix = "*"
+
+# Regression test for issue #4
+html5ever = "*"
+cssparser = "*"
+
+# Other popular application creates
+actix-web ="*"
+diesel = "*"
+crossbeam-epoch = "*"
+crossbeam-deque = "*"
+crossbeam-channel = "*"
+env_logger = "*"
+parking_lot ="*"
+error-chain = "*"
+hyper = { version = "*", features = ["full"] }
+tokio =  { version = "*", features = ["full"] }
+mime = "*"
+tokio-threadpool = "*"
+
+# tokio-executor + tracing triggers the use of cfg(feature = "...")
+tokio-executor = "*"
+# FIXME: using default features causes 2 versions of lazy_static to be found
+tracing = "*"
+
+# Most popular on crates.io
+cfg-if = "*"
+unicode-xid = "*"
+rand = "*"
+syn = "*"
+libc = "*"
+quote = "*"
+proc-macro2 = "*"
+serde = "*"
+bitflags = "*"
