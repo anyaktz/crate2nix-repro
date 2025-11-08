@@ -245,7 +245,7 @@ rec {
       }:
       rec {
         toPackageId = { name, version, source, ... }:
-          "${name} ${version} (${source})";
+          "${builtins.substring 0 (builtins.stringLength source - 41) source}#${name}@${version}";
 
         locked =
           let
