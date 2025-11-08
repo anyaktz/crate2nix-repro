@@ -4,7 +4,8 @@ description = "An example project about rust and nix"
 publish = false
 version = "0.1.0"
 
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 colored = "2.0.4"
+pkg-config = { git = "https://github.com/anyaktz/pkg-config-rs.git", rev = "bcf14c656a7bc0a4a3b80b5e7c84118b7ba94d89", version = "0.3.33" }
